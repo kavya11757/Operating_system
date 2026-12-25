@@ -1,0 +1,87 @@
+Complete Practical Execution
+Execute the following commands one by one
+
+# Create practical directory
+cd ~
+mkdir -p OSLab/Session03
+cd OSLab/Session03
+
+# Create a file
+echo "Welcome to Operating Systems Lab" > file1.txt
+
+# Inspect file permissions
+ls -l file1.txt
+
+# Symbolic permissions
+chmod 644 file1.txt
+chmod u+x file1.txt
+ls -l file1.txt
+
+chmod g+w file1.txt
+ls -l file1.txt
+
+chmod o-r file1.txt
+ls -l file1.txt
+
+# Octal permissions
+chmod 755 file1.txt
+ls -l file1.txt
+
+chmod 644 file1.txt
+ls -l file1.txt
+
+chmod 600 file1.txt
+ls -l file1.txt
+
+# Test read permission
+chmod 200 file1.txt
+cat file1.txt
+
+chmod u+r file1.txt
+cat file1.txt
+
+# Test write permission
+chmod 400 file1.txt
+echo "Testing write" >> file1.txt
+chmod u+w file1.txt
+echo "Testing write" >> file1.txt
+cat file1.txt
+
+# Create a script
+echo '#!/bin/bash' > hello.sh
+echo 'echo "Hello World"' >> hello.sh
+cat hello.sh
+./hello.sh
+ls -l hello.sh
+chmod u+x hello.sh
+./hello.sh
+chmod u-x hello.sh
+./hello.sh
+
+# Directory permissions
+mkdir testdir
+echo "Sample" > testdir/sample.txt
+ls -ld testdir
+ls testdir
+
+chmod 644 testdir
+ls -ld testdir
+ls testdir
+
+chmod u+x testdir
+ls testdir
+
+# umask
+umask
+touch file2.txt
+mkdir dir2
+ls -l file2.txt
+ls -ld dir2
+
+umask 077
+touch file3.txt
+mkdir dir3
+ls -l file3.txt
+ls -ld dir3
+
+umask 022
